@@ -965,12 +965,15 @@
   let codeLineEls = [];
   let activeTraceIndices = [];
   let lastActiveCodeIndex = -1;
+  let targetCodeScrollTop = 0;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function renderCodePanel(sceneKey) {
     if (!codeLinesEl) return;
     const spec = SCENE_CODE[sceneKey];
     if (!spec) return;
     lastActiveCodeIndex = -1;
+    targetCodeScrollTop = 0;
     activeTraceIndices = [];
 
     const html = spec.lines
@@ -991,28 +994,38 @@
 
   function updateActiveCodeLine(t) {
     if (!codePanelEl || codePanelEl.hidden || !activeTraceIndices.length || !codeLineEls.length) return;
-    const step = Math.floor(t * 2.4) % activeTraceIndices.length;
+    const step = Math.floor(t * 2.8) % activeTraceIndices.length;
     const targetIdx = activeTraceIndices[step];
-    if (targetIdx === lastActiveCodeIndex) return;
 
-    if (lastActiveCodeIndex >= 0 && codeLineEls[lastActiveCodeIndex]) {
-      codeLineEls[lastActiveCodeIndex].removeAttribute('data-active');
-    }
-    const nextEl = codeLineEls[targetIdx];
-    if (nextEl) {
-      nextEl.setAttribute('data-active', 'true');
-      // Keep active line centered inside the code panel without scrolling the outer page
-      if (typeof nextEl.offsetTop === 'number' && typeof codePanelEl.clientHeight === 'number' && codePanelEl.clientHeight > 0) {
-        const top = nextEl.offsetTop;
-        const height = nextEl.offsetHeight || 20;
-        const viewTop = codePanelEl.scrollTop;
-        const viewBottom = viewTop + codePanelEl.clientHeight;
-        if (top < viewTop + 16 || top + height > viewBottom - 16) {
-          codePanelEl.scrollTop = Math.max(0, top - codePanelEl.clientHeight * 0.4);
+    if (targetIdx !== lastActiveCodeIndex) {
+      if (lastActiveCodeIndex >= 0 && codeLineEls[lastActiveCodeIndex]) {
+        codeLineEls[lastActiveCodeIndex].removeAttribute('data-active');
+      }
+      const nextEl = codeLineEls[targetIdx];
+      if (nextEl) {
+        nextEl.setAttribute('data-active', 'true');
+        if (typeof nextEl.offsetTop === 'number' && typeof codePanelEl.clientHeight === 'number' && codePanelEl.clientHeight > 0) {
+          const lineTop = nextEl.offsetTop;
+          const lineHeight = nextEl.offsetHeight || 20;
+          const maxScroll = Math.max(0, (codePanelEl.scrollHeight || 0) - codePanelEl.clientHeight);
+          targetCodeScrollTop = clamp(lineTop + lineHeight * 0.5 - codePanelEl.clientHeight * 0.5, 0, maxScroll);
+          if (reducedMotionQuery.matches) {
+            codePanelEl.scrollTop = targetCodeScrollTop;
+          }
         }
       }
+      lastActiveCodeIndex = targetIdx;
     }
-    lastActiveCodeIndex = targetIdx;
+
+    // Smoothly ease scroll position inside the panel on every 30 fps frame
+    if (!reducedMotionQuery.matches && typeof codePanelEl.scrollTop === 'number') {
+      const diff = targetCodeScrollTop - codePanelEl.scrollTop;
+      if (Math.abs(diff) > 0.5) {
+        codePanelEl.scrollTop += diff * 0.22;
+      } else {
+        codePanelEl.scrollTop = targetCodeScrollTop;
+      }
+    }
   }
 
   function getStoredTheme() {

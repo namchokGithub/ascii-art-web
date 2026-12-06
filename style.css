@@ -541,14 +541,22 @@ body {
 
 /* Live running code panel */
 .code-panel {
-  max-block-size: 13.5rem;
-  overflow: auto;
+  position: relative;
+  flex: 0 0 auto;
+  block-size: 13rem;
+  overflow-y: auto;
+  overflow-x: hidden;
   background-color: var(--bg-code);
   border-top: 1px solid var(--border-subtle);
   font-size: 0.77rem;
   line-height: 1.55;
   tab-size: 2;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.code-panel::-webkit-scrollbar {
+  display: none;
 }
 
 .code-panel[hidden] {
@@ -559,7 +567,7 @@ body {
   list-style: none;
   margin: 0;
   padding: 0.5rem 0;
-  min-inline-size: max-content;
+  min-inline-size: 100%;
 }
 
 .code-line {
@@ -743,7 +751,7 @@ body {
   }
 
   .code-panel {
-    max-block-size: 10.5rem;
+    block-size: 9.5rem;
     font-size: 0.72rem;
     padding-block-end: env(safe-area-inset-bottom);
   }
@@ -767,7 +775,7 @@ body {
   }
 
   .code-panel {
-    max-block-size: 6.5rem;
+    block-size: 6rem;
   }
 }
 
