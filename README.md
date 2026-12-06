@@ -2,6 +2,8 @@
 
 Interactive 3D colorful ASCII text art viewer rendered on a dark terminal-style screen at 30 fps, built with vanilla HTML, CSS, and JavaScript for zero-build GitHub Pages deployment.
 
+![1796545303917](image/README/1796545303917.png)![1796545336108](image/README/1796545336108.png)
+
 ## Features
 
 - **30 fps 3D ASCII Engine:** Real-time perspective projection, z-buffering, directional lighting, and run-length color encoding rendered into selectable `<pre>` text.
