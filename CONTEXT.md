@@ -4,7 +4,7 @@
 
 ## Architecture
 
-- **`index.html`** — Semantic shell containing `<meta name="color-scheme" content="light dark">` with an inline FOUC-prevention script, the terminal viewport (`<pre id="ascii-stage">`), live telemetry HUD (`t`, `rotation`, scene counter, `letters`), and an accessible editor-style control bar (`role="toolbar"` with `focusgroup="toolbar wrap"`, scene switcher buttons, Play/Pause toggle, a `command="--copy"` Copy button with a `role="status"` live region, and a 3-state `System` / `Light` / `Dark` theme group).
+- **`index.html`** — Semantic shell containing `<meta name="color-scheme" content="light dark">` with an inline FOUC-prevention script, the terminal viewport (`<pre id="ascii-stage">`), live telemetry HUD (`t`, `rotation`, scene counter, `letters`), an accessible editor-style control bar (`role="toolbar"` with `focusgroup="toolbar wrap"`, scene switcher buttons, Play/Pause toggle, a `command="--copy"` Copy button with a `role="status"` live region, a `Code` panel toggle button, and a 3-state `System` / `Light` / `Dark` theme group), and a collapsible live code viewer (`<section id="code-panel">`).
 - **`style.css`** — Responsive light/dark terminal theme (`color-scheme: light dark` synced to `<meta name="color-scheme">` via `:has()`, using `light-dark()` with `@media (prefers-color-scheme: dark)` fallbacks), container-query responsive monospace sizing (`clamp()` + `cqi`), mobile full-height layout with safe-area insets, accessible focus and pressed states (`[aria-pressed="true"]`), touch target sizing under `@media (pointer: coarse)`, `prefers-reduced-motion` handling, and `forced-colors: active` support.
 - **`app.js`** — Self-contained 3D point-cloud ASCII rendering engine and scene definitions:
   - **Renderer:** Projects deterministic seeded 3D point clouds onto a `92 × 46` character grid with perspective projection, z-buffering, directional + ambient shading, and monospace aspect-ratio compensation. Consecutive same-color cells are run-length encoded into `<span style="color:#rrggbb">` runs per line for fast 30 fps DOM updates while keeping `<pre>` text selectable and copyable.
@@ -18,6 +18,7 @@
     - Play/Pause toggles animation and updates visible label (`Pause`/`Play`) without `aria-pressed`.
     - Copy uses native Invoker Commands (`command="--copy"`) with a click fallback when `CommandEvent` is unavailable, Async Clipboard API (`navigator.clipboard.writeText`) with a `document.execCommand('copy')` fallback, and VoiceOver-safe repeat announcements.
     - Theme switcher supports `System`, `Light`, and `Dark` (persisted via `localStorage` `'color-scheme'`, removed on `System`, synced via `<meta name="color-scheme">`, `prefers-color-scheme` media query `change` listener, and cross-tab `storage` events), automatically adapting ASCII RGB colors for high contrast on light backgrounds.
+    - Live code panel renders a syntax-highlighted snippet with line numbers for the active scene, highlights the active executing line in sync with `t` (pausing when playback is paused), and can be shown/hidden via the `Code` toolbar toggle (`aria-pressed`).
     - Toolbar uses native `focusgroup` with a roving-tabindex keyboard fallback (`ArrowLeft`/`ArrowRight`/`Home`/`End`) when `focusGroup` is unavailable.
 
 ## Key Design Decisions

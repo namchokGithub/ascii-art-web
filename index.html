@@ -125,6 +125,22 @@
                   </button>
                   <span class="copy-tip" role="status"></span>
                 </span>
+
+                <button
+                  type="button"
+                  class="ctrl-btn"
+                  id="code-toggle-btn"
+                  aria-pressed="true"
+                  aria-controls="code-panel"
+                  title="Show or hide running code"
+                >
+                  <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M5.7 3.8a.75.75 0 0 1 0 1.06L2.56 8 5.7 11.14a.75.75 0 1 1-1.06 1.06l-3.67-3.67a.75.75 0 0 1 0-1.06l3.67-3.67a.75.75 0 0 1 1.06 0Zm4.6 0a.75.75 0 0 1 1.06 0l3.67 3.67a.75.75 0 0 1 0 1.06l-3.67 3.67a.75.75 0 1 1-1.06-1.06L13.44 8 10.3 4.86a.75.75 0 0 1 0-1.06Z"
+                    />
+                  </svg>
+                  <span>Code</span>
+                </button>
               </div>
 
               <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
@@ -161,6 +177,10 @@
             </div>
           </div>
         </footer>
+
+        <section class="code-panel" id="code-panel" aria-label="Running scene code">
+          <ol class="code-lines" id="code-lines"></ol>
+        </section>
       </section>
     </main>
 

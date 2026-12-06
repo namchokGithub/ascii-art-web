@@ -837,6 +837,103 @@
     globe: buildGlobeScene(),
   };
 
+  // Curated readable code snippets shown in the live code panel per scene
+  const SCENE_CODE = {
+    owl: {
+      startLine: 46,
+      lines: [
+        'function renderOwlFrame(t, rotY) {',
+        '  // plump owl body, ear tufts, and blinking right eyelid',
+        '  const blinkCycle = t % 4.6;',
+        '  const isWinking = blinkCycle > 4.25 && blinkCycle < 4.52;',
+        '  for (let i = 0; i < cloud.count; i++) {',
+        '    const rx = px[i] * cosY + pz[i] * sinY;',
+        '    const rz = (-px[i] * sinY + pz[i] * cosY) * cosX + py[i] * sinX;',
+        '    const invZ = 1 / (CAMERA_Z - rz);',
+        '    const lum = clamp(dot(rotNormal, LIGHT_DIR) * 0.78 + 0.24, 0, 1);',
+        '    if (isWinking && mat[i] === EYE_RIGHT) shadeEyelid(i, lum);',
+        '    plotCell(sx, sy, invZ, RAMP_DEFAULT, shadeColor(i, lum));',
+        '  }',
+        '',
+        '  // orbit 7 colorful mini ASCII badges around the owl',
+        '  for (const badge of BADGES) {',
+        '    const angle = badge.angle + t * badge.speed + rotY * 0.35;',
+        '    drawBadgeSprite(Math.cos(angle) * badge.radius, badge.y, invZ);',
+        '  }',
+        '}',
+      ],
+    },
+    tree: {
+      startLine: 161,
+      lines: [
+        'function renderTreeFrame(t, rotY) {',
+        '  // spiral golden tinsel garland along the pine envelope',
+        '  for (let k = 0; k < GARLAND_STEPS; k++) {',
+        '    const u = k / (GARLAND_STEPS - 1);',
+        '    const ag = TAU * TURNS * u + 0.9;',
+        '    const swag = -0.055 * Math.abs(Math.sin(ag * 2.5));',
+        '    const rg = envelope(yg) + 0.05;',
+        '    addGarlandPoint(Math.cos(ag) * rg, yg + swag, Math.sin(ag) * rg);',
+        '  }',
+        '',
+        '  // 34 spherical baubles: red, gold, and silver via golden angle',
+        '  for (let k = 0; k < BAUBLE_COUNT; k++) {',
+        '    const angle = k * 2.39996 + rotY;',
+        '    const twinkle = 0.72 + 0.28 * Math.sin(t * 4.2 + phase[k]);',
+        '    const col = k % 3 === 0 ? RED : k % 3 === 1 ? GOLD : SILVER;',
+        '    shadeSphere(cx, cy, cz, rad, col, twinkle);',
+        '  }',
+        '  drawStarfieldAndSnow(t, COLS, ROWS);',
+        '}',
+      ],
+    },
+    globe: {
+      startLine: 78,
+      lines: [
+        'function renderSnowGlobe(t, rotY) {',
+        '  // translucent icy-blue glass dome with Fresnel rim shading',
+        '  for (let i = 0; i < DOME_POINTS; i++) {',
+        '    const facing = Math.abs(rotNz);',
+        '    if (facing > 0.38) continue;',
+        '    const edge = 1 - facing / 0.38;',
+        '    plotCell(sx, sy, invZ, RAMP_GLASS, ICE_BLUE, edge);',
+        '  }',
+        '',
+        '  // cozy log cabin with warm glowing windows on snowy mound',
+        '  for (let layer = 0; layer < LOG_LAYERS; layer++) {',
+        '    const glow = 0.85 + 0.15 * Math.sin(t * 3.0 + phase[layer]);',
+        '    shadeCabinWall(layer, CABIN_WOOD, WINDOW_GOLD, glow);',
+        '  }',
+        '',
+        '  // 220 swirling snowflakes drifting inside the glass dome',
+        '  for (const flake of SNOWFLAKES) {',
+        '    const fy = wrapVertical(flake.y - t * flake.speed, DOME_R);',
+        '    plotSnowflake(flake.x, fy, flake.z, rotY, SNOW_WHITE);',
+        '  }',
+        '}',
+      ],
+    },
+  };
+
+  function highlightCodeLine(raw) {
+    const escaped = raw
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    return escaped.replace(
+      /(\/\/.*$)|('[^']*'|"[^"]*")|\b(function|const|let|for|if|else|return|continue|of)\b|\b([A-Z][A-Z0-9_]{1,})\b|\b(\d+(?:\.\d+)?)\b|\b([a-zA-Z_]\w*)(?=\()/g,
+      (match, com, str, kw, constant, num, fn) => {
+        if (com) return `<span class="tok-com">${com}</span>`;
+        if (str) return `<span class="tok-str">${str}</span>`;
+        if (kw) return `<span class="tok-kw">${kw}</span>`;
+        if (constant) return `<span class="tok-const">${constant}</span>`;
+        if (num) return `<span class="tok-num">${num}</span>`;
+        if (fn) return `<span class="tok-fn">${fn}</span>`;
+        return match;
+      }
+    );
+  }
+
   const zbuf = new Float32Array(COLS * ROWS);
   const chars = new Uint16Array(COLS * ROWS);
   const colors = new Int32Array(COLS * ROWS);
@@ -859,8 +956,64 @@
   const playPauseBtn = document.getElementById('play-pause-btn');
   const playPauseLabel = document.getElementById('play-pause-label');
   const playPauseIconPath = document.getElementById('play-pause-icon-path');
+  const codeToggleBtn = document.getElementById('code-toggle-btn');
+  const codePanelEl = document.getElementById('code-panel');
+  const codeLinesEl = document.getElementById('code-lines');
   const sceneButtons = Array.from(document.querySelectorAll('.scene-btn'));
   const themeButtons = Array.from(document.querySelectorAll('.theme-btn'));
+
+  let codeLineEls = [];
+  let activeTraceIndices = [];
+  let lastActiveCodeIndex = -1;
+
+  function renderCodePanel(sceneKey) {
+    if (!codeLinesEl) return;
+    const spec = SCENE_CODE[sceneKey];
+    if (!spec) return;
+    lastActiveCodeIndex = -1;
+    activeTraceIndices = [];
+
+    const html = spec.lines
+      .map((raw, idx) => {
+        const trimmed = raw.trim();
+        if (trimmed && !trimmed.startsWith('//') && trimmed !== '}') {
+          activeTraceIndices.push(idx);
+        }
+        const ln = spec.startLine + idx;
+        return `<li class="code-line"><span class="code-ln">${ln}</span><span class="code-src">${highlightCodeLine(raw) || ' '}</span></li>`;
+      })
+      .join('');
+
+    codeLinesEl.innerHTML = html;
+    codeLineEls = Array.from(codeLinesEl.children || []);
+    if (codePanelEl) codePanelEl.scrollTop = 0;
+  }
+
+  function updateActiveCodeLine(t) {
+    if (!codePanelEl || codePanelEl.hidden || !activeTraceIndices.length || !codeLineEls.length) return;
+    const step = Math.floor(t * 2.4) % activeTraceIndices.length;
+    const targetIdx = activeTraceIndices[step];
+    if (targetIdx === lastActiveCodeIndex) return;
+
+    if (lastActiveCodeIndex >= 0 && codeLineEls[lastActiveCodeIndex]) {
+      codeLineEls[lastActiveCodeIndex].removeAttribute('data-active');
+    }
+    const nextEl = codeLineEls[targetIdx];
+    if (nextEl) {
+      nextEl.setAttribute('data-active', 'true');
+      // Keep active line centered inside the code panel without scrolling the outer page
+      if (typeof nextEl.offsetTop === 'number' && typeof codePanelEl.clientHeight === 'number' && codePanelEl.clientHeight > 0) {
+        const top = nextEl.offsetTop;
+        const height = nextEl.offsetHeight || 20;
+        const viewTop = codePanelEl.scrollTop;
+        const viewBottom = viewTop + codePanelEl.clientHeight;
+        if (top < viewTop + 16 || top + height > viewBottom - 16) {
+          codePanelEl.scrollTop = Math.max(0, top - codePanelEl.clientHeight * 0.4);
+        }
+      }
+    }
+    lastActiveCodeIndex = targetIdx;
+  }
 
   function getStoredTheme() {
     try {
@@ -1030,6 +1183,7 @@
     rotationEl.textContent = `rotation ${deg.toFixed(2)}°`;
     extraEl.textContent = scene.extraLabel(t);
     lettersEl.textContent = `letters ${letterCount.toLocaleString('en-US')}`;
+    updateActiveCodeLine(t);
   }
 
   // =========================================================================
@@ -1090,6 +1244,7 @@
       btn.setAttribute('aria-pressed', String(btn.dataset.scene === key));
     });
     filenameEl.textContent = SCENES[key].filename;
+    renderCodePanel(key);
     renderFrame(SCENES[key], elapsed);
   }
 
@@ -1116,6 +1271,18 @@
   });
 
   playPauseBtn.addEventListener('click', () => setPlaying(!isPlaying));
+
+  if (codeToggleBtn && codePanelEl) {
+    codeToggleBtn.addEventListener('click', () => {
+      const nextOpen = codePanelEl.hidden;
+      codePanelEl.hidden = !nextOpen;
+      codeToggleBtn.setAttribute('aria-pressed', String(nextOpen));
+      if (nextOpen) {
+        lastActiveCodeIndex = -1;
+        updateActiveCodeLine(elapsed);
+      }
+    });
+  }
 
   // Copy button with Invoker Commands + Async Clipboard + legacy fallback
   const copyTimers = new WeakMap();
@@ -1274,6 +1441,7 @@
   // Initial render
   syncThemeUI();
   syncPlaybackUI();
+  renderCodePanel(activeSceneKey);
   renderFrame(SCENES[activeSceneKey], elapsed);
   if (isPlaying) {
     rafId = requestAnimationFrame(tick);

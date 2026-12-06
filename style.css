@@ -59,6 +59,23 @@
   --window-shadow-light: rgba(15, 23, 42, 0.14);
   --window-shadow-dark: rgba(0, 0, 0, 0.72);
 
+  --bg-code-light: #f1f5f9;
+  --bg-code-dark: #070b11;
+  --code-active-line-light: rgba(2, 132, 199, 0.12);
+  --code-active-line-dark: rgba(56, 189, 248, 0.14);
+  --tok-kw-light: #7c3aed;
+  --tok-kw-dark: #c084fc;
+  --tok-fn-light: #0369a1;
+  --tok-fn-dark: #60a5fa;
+  --tok-num-light: #c2410c;
+  --tok-num-dark: #fb923c;
+  --tok-str-light: #15803d;
+  --tok-str-dark: #4ade80;
+  --tok-const-light: #b45309;
+  --tok-const-dark: #fde047;
+  --tok-com-light: #64748b;
+  --tok-com-dark: #64748b;
+
   /* Fallback tokens for browsers without light-dark() */
   --bg-page: var(--bg-page-light);
   --bg-terminal: var(--bg-terminal-light);
@@ -86,6 +103,14 @@
   --danger: var(--danger-light);
   --stage-shadow: var(--stage-shadow-light);
   --window-shadow: var(--window-shadow-light);
+  --bg-code: var(--bg-code-light);
+  --code-active-line: var(--code-active-line-light);
+  --tok-kw: var(--tok-kw-light);
+  --tok-fn: var(--tok-fn-light);
+  --tok-num: var(--tok-num-light);
+  --tok-str: var(--tok-str-light);
+  --tok-const: var(--tok-const-light);
+  --tok-com: var(--tok-com-light);
 
   @media (prefers-color-scheme: dark) {
     --bg-page: var(--bg-page-dark);
@@ -114,6 +139,14 @@
     --danger: var(--danger-dark);
     --stage-shadow: var(--stage-shadow-dark);
     --window-shadow: var(--window-shadow-dark);
+    --bg-code: var(--bg-code-dark);
+    --code-active-line: var(--code-active-line-dark);
+    --tok-kw: var(--tok-kw-dark);
+    --tok-fn: var(--tok-fn-dark);
+    --tok-num: var(--tok-num-dark);
+    --tok-str: var(--tok-str-dark);
+    --tok-const: var(--tok-const-dark);
+    --tok-com: var(--tok-com-dark);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -143,6 +176,14 @@
     --danger: light-dark(var(--danger-light), var(--danger-dark));
     --stage-shadow: light-dark(var(--stage-shadow-light), var(--stage-shadow-dark));
     --window-shadow: light-dark(var(--window-shadow-light), var(--window-shadow-dark));
+    --bg-code: light-dark(var(--bg-code-light), var(--bg-code-dark));
+    --code-active-line: light-dark(var(--code-active-line-light), var(--code-active-line-dark));
+    --tok-kw: light-dark(var(--tok-kw-light), var(--tok-kw-dark));
+    --tok-fn: light-dark(var(--tok-fn-light), var(--tok-fn-dark));
+    --tok-num: light-dark(var(--tok-num-light), var(--tok-num-dark));
+    --tok-str: light-dark(var(--tok-str-light), var(--tok-str-dark));
+    --tok-const: light-dark(var(--tok-const-light), var(--tok-const-dark));
+    --tok-com: light-dark(var(--tok-com-light), var(--tok-com-dark));
   }
 
   --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Fira Code", Menlo, Consolas,
@@ -498,6 +539,88 @@ body {
   color: var(--danger);
 }
 
+/* Live running code panel */
+.code-panel {
+  max-block-size: 13.5rem;
+  overflow: auto;
+  background-color: var(--bg-code);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.77rem;
+  line-height: 1.55;
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+
+.code-panel[hidden] {
+  display: none;
+}
+
+.code-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  min-inline-size: max-content;
+}
+
+.code-line {
+  display: grid;
+  grid-template-columns: 3.5ch 1fr;
+  gap: 1rem;
+  padding: 0.04rem clamp(0.75rem, 2vw, 1.15rem);
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .code-line {
+    transition: background-color 0.14s ease;
+  }
+}
+
+.code-line[data-active="true"] {
+  background-color: var(--code-active-line);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.code-ln {
+  color: var(--text-dim);
+  text-align: right;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.code-line[data-active="true"] .code-ln {
+  color: var(--text-primary);
+}
+
+.code-src {
+  color: var(--text-primary);
+}
+
+.tok-kw {
+  color: var(--tok-kw);
+}
+
+.tok-fn {
+  color: var(--tok-fn);
+}
+
+.tok-num {
+  color: var(--tok-num);
+}
+
+.tok-str {
+  color: var(--tok-str);
+}
+
+.tok-const {
+  color: var(--tok-const);
+}
+
+.tok-com {
+  color: var(--tok-com);
+  font-style: italic;
+}
+
 /* Touch targets on coarse pointers */
 @media (pointer: coarse) {
   .ctrl-btn {
@@ -618,6 +741,12 @@ body {
       transform: translate(50%, 0);
     }
   }
+
+  .code-panel {
+    max-block-size: 10.5rem;
+    font-size: 0.72rem;
+    padding-block-end: env(safe-area-inset-bottom);
+  }
 }
 
 @media (max-width: 380px) {
@@ -636,6 +765,10 @@ body {
   .ascii-stage {
     font-size: clamp(4px, 1.35dvh, 9px);
   }
+
+  .code-panel {
+    max-block-size: 6.5rem;
+  }
 }
 
 /* Forced colors (Windows High Contrast) */
@@ -653,5 +786,10 @@ body {
 
   .toolbar-sep {
     border-inline-start-color: ButtonText;
+  }
+
+  .code-line[data-active="true"] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
   }
 }
