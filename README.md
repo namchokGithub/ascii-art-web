@@ -9,7 +9,7 @@ Interactive 3D colorful ASCII text art viewer rendered on a dark terminal-style 
   - **Duo Owl** (`duo_owl.js`) — Rotating 3D green owl with blinking eyes and orbiting ASCII badges.
   - **Christmas Tree** (`christmas_tree.js`) — Layered pine tree with spiraling golden garland, twinkling baubles, star topper, and winter sky.
   - **Snow Globe** (`snow_globe.js`) — Icy-blue glass dome on a wooden pedestal enclosing a glowing log cabin and swirling snowflakes.
-- **Terminal HUD & Controls:** Live elapsed time, rotation angle, scene-specific counters, character count, scene switcher, Play/Pause toggle, one-click Copy ASCII output, a collapsible live syntax-highlighted **Code** viewer with active-line stepping, and a **System / Light / Dark** theme switcher (persisted in `localStorage` with automatic light-mode ASCII color contrast adaptation).
+- **Terminal HUD & Controls:** Live elapsed time, rotation angle, scene-specific counters, character count, scene switcher, Play/Pause toggle, one-click Copy ASCII output, a collapsible live syntax-highlighted **Code** viewer with active-line stepping, icon-based **System / Light / Dark** theme buttons (persisted in `localStorage` with automatic light-mode ASCII color contrast adaptation), and a floating controls menu on mobile screens.
 - **Accessible & Motion-Aware:** Keyboard-navigable toolbar (`ArrowLeft`/`ArrowRight`/`Home`/`End`), screen-reader status announcements, `forced-colors` support, and `prefers-reduced-motion` awareness (starts paused when reduced motion is preferred).
 
 ## Keyboard Shortcuts

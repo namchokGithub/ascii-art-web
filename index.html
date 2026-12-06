@@ -52,7 +52,28 @@
             </span>
           </div>
 
-          <div class="toolbar-wrap">
+          <button
+            type="button"
+            class="floating-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Controls menu"
+            aria-expanded="false"
+            aria-controls="toolbar-wrap"
+            title="Controls"
+          >
+            <svg class="btn-icon icon-menu" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M2.5 4.25a.75.75 0 0 1 .75-.75h9.5a.75.75 0 0 1 0 1.5h-9.5a.75.75 0 0 1-.75-.75Zm0 3.75a.75.75 0 0 1 .75-.75h9.5a.75.75 0 0 1 0 1.5h-9.5A.75.75 0 0 1 2.5 8Zm.75 3a.75.75 0 0 0 0 1.5h9.5a.75.75 0 0 0 0-1.5h-9.5Z"
+              />
+            </svg>
+            <svg class="btn-icon icon-close" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"
+              />
+            </svg>
+          </button>
+
+          <div class="toolbar-wrap" id="toolbar-wrap">
             <div
               class="toolbar"
               role="toolbar"
@@ -148,30 +169,45 @@
               <div class="toolbar-group theme-group" role="group" aria-label="Theme">
                 <button
                   type="button"
-                  class="ctrl-btn theme-btn"
+                  class="ctrl-btn icon-only-btn theme-btn"
                   data-theme="system"
                   aria-pressed="true"
-                  title="Follow system theme"
+                  aria-label="System theme"
+                  title="System theme"
                 >
-                  System
+                  <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M2.5 2.5A1.5 1.5 0 0 0 1 4v6.5A1.5 1.5 0 0 0 2.5 12h4.75v1.5h-2a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5h-2V12h4.75A1.5 1.5 0 0 0 15 10.5V4a1.5 1.5 0 0 0-1.5-1.5h-11Zm0 1.5h11v6.5h-11V4Z"
+                    />
+                  </svg>
                 </button>
                 <button
                   type="button"
-                  class="ctrl-btn theme-btn"
+                  class="ctrl-btn icon-only-btn theme-btn"
                   data-theme="light"
                   aria-pressed="false"
+                  aria-label="Light theme"
                   title="Light theme"
                 >
-                  Light
+                  <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M8 1.25a.75.75 0 0 1 .75.75v1.25a.75.75 0 0 1-1.5 0V2a.75.75 0 0 1 .75-.75ZM8 12a.75.75 0 0 1 .75.75V14a.75.75 0 0 1-1.5 0v-1.25A.75.75 0 0 1 8 12ZM3.22 3.22a.75.75 0 0 1 1.06 0l.9.9a.75.75 0 0 1-1.06 1.06l-.9-.9a.75.75 0 0 1 0-1.06Zm7.6 7.6a.75.75 0 0 1 1.06 0l.9.9a.75.75 0 1 1-1.06 1.06l-.9-.9a.75.75 0 0 1 0-1.06ZM1.25 8a.75.75 0 0 1 .75-.75h1.25a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8ZM12 8a.75.75 0 0 1 .75-.75H14a.75.75 0 0 1 0 1.5h-1.25A.75.75 0 0 1 12 8ZM3.22 12.78a.75.75 0 0 1 0-1.06l.9-.9a.75.75 0 1 1 1.06 1.06l-.9.9a.75.75 0 0 1-1.06 0Zm7.6-7.6a.75.75 0 0 1 0-1.06l.9-.9a.75.75 0 0 1 1.06 1.06l-.9.9a.75.75 0 0 1-1.06 0ZM8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"
+                    />
+                  </svg>
                 </button>
                 <button
                   type="button"
-                  class="ctrl-btn theme-btn"
+                  class="ctrl-btn icon-only-btn theme-btn"
                   data-theme="dark"
                   aria-pressed="false"
+                  aria-label="Dark theme"
                   title="Dark theme"
                 >
-                  Dark
+                  <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                      d="M6.4 1.85a.75.75 0 0 1 .2.82 5.25 5.25 0 0 0 6.73 6.73.75.75 0 0 1 .98.96A6.75 6.75 0 1 1 5.64 1.69a.75.75 0 0 1 .76.16Z"
+                    />
+                  </svg>
                 </button>
               </div>
             </div>

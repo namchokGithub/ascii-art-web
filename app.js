@@ -959,6 +959,8 @@
   const codeToggleBtn = document.getElementById('code-toggle-btn');
   const codePanelEl = document.getElementById('code-panel');
   const codeLinesEl = document.getElementById('code-lines');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const toolbarWrapEl = document.getElementById('toolbar-wrap');
   const sceneButtons = Array.from(document.querySelectorAll('.scene-btn'));
   const themeButtons = Array.from(document.querySelectorAll('.theme-btn'));
 
@@ -1294,6 +1296,40 @@
         lastActiveCodeIndex = -1;
         updateActiveCodeLine(elapsed);
       }
+    });
+  }
+
+  // Mobile floating menu toggle, outside-click dismiss, and Escape handling
+  if (mobileMenuBtn && toolbarWrapEl) {
+    const setMobileMenuOpen = (open) => {
+      if (open) toolbarWrapEl.setAttribute('data-open', 'true');
+      else toolbarWrapEl.removeAttribute('data-open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    };
+
+    mobileMenuBtn.addEventListener('click', (event) => {
+      event.stopPropagation?.();
+      const isOpen = toolbarWrapEl.getAttribute('data-open') === 'true';
+      setMobileMenuOpen(!isOpen);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (toolbarWrapEl.getAttribute('data-open') !== 'true') return;
+      const target = event.target;
+      if (toolbarWrapEl.contains?.(target) || mobileMenuBtn.contains?.(target)) return;
+      setMobileMenuOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toolbarWrapEl.getAttribute('data-open') === 'true') {
+        setMobileMenuOpen(false);
+        mobileMenuBtn.focus?.();
+      }
+    });
+
+    const mobileQuery = window.matchMedia('(max-width: 640px)');
+    mobileQuery.addEventListener?.('change', (event) => {
+      if (!event.matches) setMobileMenuOpen(false);
     });
   }
 
