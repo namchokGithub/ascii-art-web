@@ -1,27 +1,160 @@
 :root {
-  color-scheme: only dark;
+  color-scheme: light dark;
 
-  --bg-page: #05070a;
-  --bg-terminal: #030406;
-  --bg-panel: #0e131b;
-  --bg-panel-elevated: #151c28;
-  --border-subtle: #1f2937;
-  --border-strong: #334155;
+  --bg-page-light: #e8eef5;
+  --bg-page-dark: #05070a;
+  --bg-terminal-light: #f8fafc;
+  --bg-terminal-dark: #030406;
+  --stage-glow-light: rgba(148, 163, 184, 0.22);
+  --stage-glow-dark: rgba(30, 41, 59, 0.22);
+  --stage-edge-light: rgba(248, 250, 252, 0.96);
+  --stage-edge-dark: rgba(3, 4, 6, 0.96);
+  --bg-panel-light: #e2e8f0;
+  --bg-panel-dark: #0e131b;
+  --bg-panel-elevated-light: #ffffff;
+  --bg-panel-elevated-dark: #151c28;
+  --bg-btn-hover-light: #f1f5f9;
+  --bg-btn-hover-dark: #1e293b;
+  --bg-tip-light: #ffffff;
+  --bg-tip-dark: #0b1120;
 
-  --text-primary: #e2e8f0;
-  --text-muted: #8b9bb4;
-  --text-dim: #64748b;
+  --border-subtle-light: #cbd5e1;
+  --border-subtle-dark: #1f2937;
+  --border-strong-light: #94a3b8;
+  --border-strong-dark: #334155;
+  --border-hover-light: #64748b;
+  --border-hover-dark: #475569;
 
-  --accent: #38bdf8;
-  --accent-bg: rgba(56, 189, 248, 0.16);
-  --accent-border: rgba(56, 189, 248, 0.55);
-  --status-running: #f59e0b;
-  --status-paused: #64748b;
-  --success: #4ade80;
-  --danger: #f87171;
+  --text-primary-light: #0f172a;
+  --text-primary-dark: #e2e8f0;
+  --text-muted-light: #475569;
+  --text-muted-dark: #8b9bb4;
+  --text-dim-light: #64748b;
+  --text-dim-dark: #64748b;
+  --text-timer-light: #1e293b;
+  --text-timer-dark: #cbd5e1;
+  --text-handle-light: #334155;
+  --text-handle-dark: #94a3b8;
+
+  --accent-light: #0284c7;
+  --accent-dark: #38bdf8;
+  --accent-bg-light: rgba(2, 132, 199, 0.14);
+  --accent-bg-dark: rgba(56, 189, 248, 0.16);
+  --accent-border-light: rgba(2, 132, 199, 0.6);
+  --accent-border-dark: rgba(56, 189, 248, 0.55);
+  --accent-text-light: #0369a1;
+  --accent-text-dark: #e0f2fe;
+
+  --status-running-light: #b45309;
+  --status-running-dark: #f59e0b;
+  --status-paused-light: #64748b;
+  --status-paused-dark: #64748b;
+  --success-light: #15803d;
+  --success-dark: #4ade80;
+  --danger-light: #b91c1c;
+  --danger-dark: #f87171;
+
+  --stage-shadow-light: rgba(15, 23, 42, 0.04);
+  --stage-shadow-dark: rgba(255, 255, 255, 0.08);
+  --window-shadow-light: rgba(15, 23, 42, 0.14);
+  --window-shadow-dark: rgba(0, 0, 0, 0.72);
+
+  /* Fallback tokens for browsers without light-dark() */
+  --bg-page: var(--bg-page-light);
+  --bg-terminal: var(--bg-terminal-light);
+  --stage-glow: var(--stage-glow-light);
+  --stage-edge: var(--stage-edge-light);
+  --bg-panel: var(--bg-panel-light);
+  --bg-panel-elevated: var(--bg-panel-elevated-light);
+  --bg-btn-hover: var(--bg-btn-hover-light);
+  --bg-tip: var(--bg-tip-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --border-hover: var(--border-hover-light);
+  --text-primary: var(--text-primary-light);
+  --text-muted: var(--text-muted-light);
+  --text-dim: var(--text-dim-light);
+  --text-timer: var(--text-timer-light);
+  --text-handle: var(--text-handle-light);
+  --accent: var(--accent-light);
+  --accent-bg: var(--accent-bg-light);
+  --accent-border: var(--accent-border-light);
+  --accent-text: var(--accent-text-light);
+  --status-running: var(--status-running-light);
+  --status-paused: var(--status-paused-light);
+  --success: var(--success-light);
+  --danger: var(--danger-light);
+  --stage-shadow: var(--stage-shadow-light);
+  --window-shadow: var(--window-shadow-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg-page: var(--bg-page-dark);
+    --bg-terminal: var(--bg-terminal-dark);
+    --stage-glow: var(--stage-glow-dark);
+    --stage-edge: var(--stage-edge-dark);
+    --bg-panel: var(--bg-panel-dark);
+    --bg-panel-elevated: var(--bg-panel-elevated-dark);
+    --bg-btn-hover: var(--bg-btn-hover-dark);
+    --bg-tip: var(--bg-tip-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --border-hover: var(--border-hover-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-muted: var(--text-muted-dark);
+    --text-dim: var(--text-dim-dark);
+    --text-timer: var(--text-timer-dark);
+    --text-handle: var(--text-handle-dark);
+    --accent: var(--accent-dark);
+    --accent-bg: var(--accent-bg-dark);
+    --accent-border: var(--accent-border-dark);
+    --accent-text: var(--accent-text-dark);
+    --status-running: var(--status-running-dark);
+    --status-paused: var(--status-paused-dark);
+    --success: var(--success-dark);
+    --danger: var(--danger-dark);
+    --stage-shadow: var(--stage-shadow-dark);
+    --window-shadow: var(--window-shadow-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-terminal: light-dark(var(--bg-terminal-light), var(--bg-terminal-dark));
+    --stage-glow: light-dark(var(--stage-glow-light), var(--stage-glow-dark));
+    --stage-edge: light-dark(var(--stage-edge-light), var(--stage-edge-dark));
+    --bg-panel: light-dark(var(--bg-panel-light), var(--bg-panel-dark));
+    --bg-panel-elevated: light-dark(var(--bg-panel-elevated-light), var(--bg-panel-elevated-dark));
+    --bg-btn-hover: light-dark(var(--bg-btn-hover-light), var(--bg-btn-hover-dark));
+    --bg-tip: light-dark(var(--bg-tip-light), var(--bg-tip-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --border-hover: light-dark(var(--border-hover-light), var(--border-hover-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --text-dim: light-dark(var(--text-dim-light), var(--text-dim-dark));
+    --text-timer: light-dark(var(--text-timer-light), var(--text-timer-dark));
+    --text-handle: light-dark(var(--text-handle-light), var(--text-handle-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --accent-bg: light-dark(var(--accent-bg-light), var(--accent-bg-dark));
+    --accent-border: light-dark(var(--accent-border-light), var(--accent-border-dark));
+    --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
+    --status-running: light-dark(var(--status-running-light), var(--status-running-dark));
+    --status-paused: light-dark(var(--status-paused-light), var(--status-paused-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --stage-shadow: light-dark(var(--stage-shadow-light), var(--stage-shadow-dark));
+    --window-shadow: light-dark(var(--window-shadow-light), var(--window-shadow-dark));
+  }
 
   --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Fira Code", Menlo, Consolas,
     "Liberation Mono", monospace;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
 }
 
 *,
@@ -59,7 +192,7 @@ body {
   border-radius: 12px;
   overflow: hidden;
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.72),
+    0 24px 64px var(--window-shadow),
     0 0 0 1px rgba(255, 255, 255, 0.03) inset;
 }
 
@@ -70,7 +203,7 @@ body {
   place-items: center;
   container-type: inline-size;
   background:
-    radial-gradient(circle at 50% 45%, rgba(30, 41, 59, 0.22) 0%, rgba(3, 4, 6, 0.96) 72%),
+    radial-gradient(circle at 50% 45%, var(--stage-glow) 0%, var(--stage-edge) 72%),
     var(--bg-terminal);
   padding: clamp(2.25rem, 4vw, 2.75rem) clamp(0.4rem, 2vw, 1.25rem) clamp(3.6rem, 6vw, 4.25rem);
   overflow: hidden;
@@ -87,7 +220,7 @@ body {
   white-space: pre;
   color: var(--text-primary);
   user-select: text;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.08);
+  text-shadow: 0 0 6px var(--stage-shadow);
   outline: none;
   max-inline-size: 100%;
   overflow-x: auto;
@@ -123,7 +256,7 @@ body {
 }
 
 .hud-timer {
-  color: #cbd5e1;
+  color: var(--text-timer);
 }
 
 .hud-bottom {
@@ -137,7 +270,7 @@ body {
 }
 
 .hud-handle {
-  color: #94a3b8;
+  color: var(--text-handle);
 }
 
 .hud-stats {
@@ -265,8 +398,8 @@ body {
 
 @media (hover: hover) {
   .ctrl-btn:hover {
-    background-color: #1e293b;
-    border-color: #475569;
+    background-color: var(--bg-btn-hover);
+    border-color: var(--border-hover);
   }
 }
 
@@ -278,7 +411,7 @@ body {
 .ctrl-btn[aria-pressed="true"] {
   background-color: var(--accent-bg);
   border-color: var(--accent-border);
-  color: #e0f2fe;
+  color: var(--accent-text);
   box-shadow: 0 0 0 1px var(--accent-border) inset;
 }
 
@@ -325,7 +458,7 @@ body {
   padding: 0.25rem 0.55rem;
   border-radius: 5px;
   border: 1px solid var(--border-strong);
-  background-color: #0b1120;
+  background-color: var(--bg-tip);
   color: var(--text-primary);
   font-size: 0.72rem;
   white-space: nowrap;

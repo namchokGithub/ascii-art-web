@@ -3,7 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch {}
+    </script>
     <title>ASCII Art Studio — 3D Terminal Animations</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -117,6 +125,38 @@
                   </button>
                   <span class="copy-tip" role="status"></span>
                 </span>
+              </div>
+
+              <span class="toolbar-sep" role="separator" aria-orientation="vertical"></span>
+
+              <div class="toolbar-group theme-group" role="group" aria-label="Theme">
+                <button
+                  type="button"
+                  class="ctrl-btn theme-btn"
+                  data-theme="system"
+                  aria-pressed="true"
+                  title="Follow system theme"
+                >
+                  System
+                </button>
+                <button
+                  type="button"
+                  class="ctrl-btn theme-btn"
+                  data-theme="light"
+                  aria-pressed="false"
+                  title="Light theme"
+                >
+                  Light
+                </button>
+                <button
+                  type="button"
+                  class="ctrl-btn theme-btn"
+                  data-theme="dark"
+                  aria-pressed="false"
+                  title="Dark theme"
+                >
+                  Dark
+                </button>
               </div>
             </div>
           </div>

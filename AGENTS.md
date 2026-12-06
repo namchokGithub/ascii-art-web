@@ -15,14 +15,14 @@ Shared instructions for AI coding agents working in this repository, regardless 
 
 - **Project:** ascii-art-web
 - **Description:** Zero-build static web application rendering colorful, 30 fps 3D animated ASCII text art on a dark terminal-style screen, ready for GitHub Pages.
-- **Core Features:** Real-time 3D point-cloud ASCII projection with z-buffering and color runs; three switchable scenes (Duo Owl, Christmas Tree, Snow Globe); Play/Pause control; Copy ASCII output with live-region feedback; terminal HUD (`t`, `rotation`, scene counter, `letters`).
+- **Core Features:** Real-time 3D point-cloud ASCII projection with z-buffering and color runs; three switchable scenes (Duo Owl, Christmas Tree, Snow Globe); Play/Pause control; Copy ASCII output with live-region feedback; Light/Dark/System theme switcher with contrast-adapted ASCII colors; terminal HUD (`t`, `rotation`, scene counter, `letters`).
 - **Context:** `CONTEXT.md`
 
 ## Tech Stack
 
 - **Language:** HTML5, CSS3, Vanilla JavaScript (ES2020+)
 - **Framework & Runtime:** None (static browser app, zero dependencies)
-- **UI & Styling:** Custom CSS (`style.css`) with `color-scheme: only dark` and monospace terminal styling
+- **UI & Styling:** Custom CSS (`style.css`) with `color-scheme: light dark`, `light-dark()` tokens with `prefers-color-scheme` fallbacks, container-query responsive monospace sizing, and mobile safe-area layout
 - **Testing:** No automated test runner configured; verify via syntax checks (`node --check app.js`) and local browser inspection
 - **Build Tools:** None (zero-build static files)
 - **Deployment:** GitHub Pages (static root deployment)

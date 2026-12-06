@@ -34,12 +34,41 @@
     return ch;
   }
 
+  // Theme state (synced with <meta name="color-scheme"> and localStorage)
+  const THEME_STORAGE_KEY = 'color-scheme';
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+  const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  let isLightMode = false;
+
   // Quantize RGB to 5-bit per channel and format as #rrggbb
   const HEX_CACHE = new Map();
   function packColor(r, g, b) {
-    const rq = clamp(Math.round(r / 8) * 8, 0, 255);
-    const gq = clamp(Math.round(g / 8) * 8, 0, 255);
-    const bq = clamp(Math.round(b / 8) * 8, 0, 255);
+    let rr = r;
+    let gg = g;
+    let bb = b;
+
+    if (isLightMode) {
+      const maxC = Math.max(rr, gg, bb);
+      const minC = Math.min(rr, gg, bb);
+      const luma = 0.299 * rr + 0.587 * gg + 0.114 * bb;
+      if (maxC - minC < 32) {
+        // Adapt light neutrals (snow, stars, eye highlights, dots) to crisp slate ink
+        const scale = luma > 120 ? (245 - luma * 0.78) / Math.max(luma, 1) : 0.72;
+        rr = clamp(rr * scale, 24, 148);
+        gg = clamp(gg * scale, 28, 156);
+        bb = clamp(bb * scale, 36, 172);
+      } else if (luma > 132) {
+        // Darken bright saturated hues so they stay vivid on light paper background
+        const scale = 132 / luma;
+        rr = clamp(rr * scale, 0, 220);
+        gg = clamp(gg * scale, 0, 210);
+        bb = clamp(bb * scale, 0, 225);
+      }
+    }
+
+    const rq = clamp(Math.round(rr / 8) * 8, 0, 255);
+    const gq = clamp(Math.round(gg / 8) * 8, 0, 255);
+    const bq = clamp(Math.round(bb / 8) * 8, 0, 255);
     return (rq << 16) | (gq << 8) | bq;
   }
 
@@ -831,6 +860,56 @@
   const playPauseLabel = document.getElementById('play-pause-label');
   const playPauseIconPath = document.getElementById('play-pause-icon-path');
   const sceneButtons = Array.from(document.querySelectorAll('.scene-btn'));
+  const themeButtons = Array.from(document.querySelectorAll('.theme-btn'));
+
+  function getStoredTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // Ignore storage access errors (e.g. blocked site data)
+    }
+    const metaContent = colorSchemeMeta?.getAttribute('content');
+    if (metaContent === 'light' || metaContent === 'dark') return metaContent;
+    return 'system';
+  }
+
+  let activeTheme = getStoredTheme();
+
+  function syncThemeUI() {
+    const systemIsDark = darkSchemeQuery.matches;
+    isLightMode = activeTheme === 'light' || (activeTheme === 'system' && !systemIsDark);
+
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute('content', activeTheme === 'system' ? 'light dark' : activeTheme);
+    }
+
+    themeButtons.forEach((btn) => {
+      const mode = btn.dataset.theme;
+      btn.setAttribute('aria-pressed', String(mode === activeTheme));
+      if (mode === 'system') {
+        btn.title = `System (currently ${systemIsDark ? 'dark' : 'light'})`;
+      }
+    });
+  }
+
+  function setTheme(mode, persist = true) {
+    if (mode !== 'system' && mode !== 'light' && mode !== 'dark') return;
+    activeTheme = mode;
+    if (persist) {
+      try {
+        if (mode === 'system') {
+          localStorage.removeItem(THEME_STORAGE_KEY);
+        } else {
+          localStorage.setItem(THEME_STORAGE_KEY, mode);
+        }
+      } catch {
+        // Still apply theme even when persistence is unavailable
+      }
+    }
+    syncThemeUI();
+    renderFrame(SCENES[activeSceneKey], elapsed);
+  }
 
   let activeSceneKey = 'owl';
   let elapsed = 0;
@@ -1021,6 +1100,21 @@
     btn.addEventListener('click', () => selectScene(btn.dataset.scene));
   });
 
+  themeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setTheme(btn.dataset.theme));
+  });
+
+  darkSchemeQuery.addEventListener?.('change', () => {
+    syncThemeUI();
+    renderFrame(SCENES[activeSceneKey], elapsed);
+  });
+
+  window.addEventListener?.('storage', (event) => {
+    if (event.key !== THEME_STORAGE_KEY && event.key !== null) return;
+    const next = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : 'system';
+    setTheme(next, false);
+  });
+
   playPauseBtn.addEventListener('click', () => setPlaying(!isPlaying));
 
   // Copy button with Invoker Commands + Async Clipboard + legacy fallback
@@ -1178,6 +1272,7 @@
   });
 
   // Initial render
+  syncThemeUI();
   syncPlaybackUI();
   renderFrame(SCENES[activeSceneKey], elapsed);
   if (isPlaying) {
