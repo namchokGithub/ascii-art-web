@@ -39,6 +39,8 @@ body {
   color: var(--text-primary);
   font-family: var(--font-mono);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .app {
@@ -66,10 +68,11 @@ body {
   position: relative;
   display: grid;
   place-items: center;
+  container-type: inline-size;
   background:
     radial-gradient(circle at 50% 45%, rgba(30, 41, 59, 0.22) 0%, rgba(3, 4, 6, 0.96) 72%),
     var(--bg-terminal);
-  padding: clamp(2.25rem, 4vw, 2.75rem) clamp(0.5rem, 2vw, 1.25rem) clamp(3.5rem, 6vw, 4.25rem);
+  padding: clamp(2.25rem, 4vw, 2.75rem) clamp(0.4rem, 2vw, 1.25rem) clamp(3.6rem, 6vw, 4.25rem);
   overflow: hidden;
 }
 
@@ -77,9 +80,10 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-mono);
-  font-size: clamp(5.5px, 1.12vw, 11.5px);
+  font-size: clamp(4.2px, 1.55vw, 11.5px);
+  font-size: clamp(4.2px, 1.66cqi, 11.5px);
   line-height: 1.05;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   white-space: pre;
   color: var(--text-primary);
   user-select: text;
@@ -87,6 +91,7 @@ body {
   outline: none;
   max-inline-size: 100%;
   overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .ascii-stage:focus-visible {
@@ -245,6 +250,8 @@ body {
   line-height: 1.1;
   cursor: pointer;
   white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -363,7 +370,138 @@ body {
   .ctrl-btn {
     min-inline-size: 2.75rem;
     min-block-size: 2.75rem;
-    padding: 0.5rem 0.85rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+/* Mobile layout (<= 640px) */
+@media (max-width: 640px) {
+  .app {
+    padding: 0;
+    place-items: stretch;
+  }
+
+  .terminal-window {
+    width: 100%;
+    min-block-size: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .stage-wrap {
+    flex: 1 1 auto;
+    padding-block-start: max(2.2rem, calc(env(safe-area-inset-top) + 1.85rem));
+    padding-block-end: 3.85rem;
+    padding-inline: max(0.35rem, env(safe-area-inset-left)) max(0.35rem, env(safe-area-inset-right));
+  }
+
+  .ascii-stage {
+    letter-spacing: 0;
+  }
+
+  .hud {
+    inset-inline: max(0.65rem, env(safe-area-inset-left)) max(0.65rem, env(safe-area-inset-right));
+    font-size: 0.68rem;
+  }
+
+  .hud-top {
+    inset-block-start: max(0.6rem, env(safe-area-inset-top));
+  }
+
+  .hud-bottom {
+    inset-block-end: 0.55rem;
+  }
+
+  .hud-stats {
+    gap: 0.25rem 0.85rem;
+  }
+
+  .control-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding-block-start: 0.7rem;
+    padding-block-end: max(0.75rem, env(safe-area-inset-bottom));
+    padding-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .status-cluster {
+    width: 100%;
+    justify-content: space-between;
+    font-size: 0.76rem;
+  }
+
+  .toolbar-wrap,
+  .toolbar {
+    width: 100%;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 0.4rem;
+  }
+
+  /* Keep separator in accessibility tree while hiding it visually when stacked */
+  .toolbar-sep {
+    opacity: 0;
+    block-size: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  .ctrl-btn {
+    flex: 1 1 auto;
+    min-block-size: 2.65rem;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .copy-wrap {
+    flex: 1 1 auto;
+    display: flex;
+  }
+
+  .copy-tip {
+    inset-inline-end: 50%;
+    transform: translate(50%, 4px);
+  }
+
+  .copy-btn[data-copied] + .copy-tip,
+  .copy-btn[data-failed] + .copy-tip {
+    transform: translate(50%, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copy-tip {
+      transform: translate(50%, 0);
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .ctrl-btn {
+    padding-inline: 0.35rem;
+    font-size: 0.69rem;
+  }
+}
+
+/* Short landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+  .stage-wrap {
+    padding-block: 1.85rem 3.1rem;
+  }
+
+  .ascii-stage {
+    font-size: clamp(4px, 1.35dvh, 9px);
   }
 }
 
